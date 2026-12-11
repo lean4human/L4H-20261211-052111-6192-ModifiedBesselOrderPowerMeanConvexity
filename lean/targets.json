@@ -24,6 +24,30 @@
           "value": "这一判据在第二类修正贝塞尔函数的每个正自变量处，分别刻画函数随阶数变化时的加权幂平均凸性和凹性。"
         }
       },
+      "review": {
+        "boundary_cases": "The weight includes its two endpoints. Zero exponent is handled separately in each mean. Order zero is excluded, and the positive-output threshold is used only when the output exponent is positive.",
+        "correspondence": {
+          "conclusion": "The convex inequality has the stated zero and positive output exponent branches. The reversed inequality holds exactly for nonpositive output exponent and input exponent at least two.",
+          "correspondence": "The Lean quantifiers, integrals, weighted means, cutoff and comparison relations follow the frozen statement clause by clause. Both power-mean branches consistently give the displayed weight to the first input, following the preparatory quasi-arithmetic convention in the source.",
+          "definitions": "Equation Three supplies the positive Bessel integral. Section Three supplies the weighted means and the two inequality directions. The frozen classification introduces an integral threshold using the normalized first and second central moments of the exponential tilt.",
+          "hypotheses": "The Bessel argument and both orders are strictly positive. Both exponents are arbitrary reals and each comparison uses one common weight in the closed unit interval.",
+          "reviewer": "site-review-RddwlGa-TmqTwVfMJEzeP8h-QBJqB_VMegjPTTdnkvc",
+          "scope": "The frozen question specifies an integral-infimum form for the positive-output convexity boundary and keeps both directions of both classifications. The source reports an established strict convexity region and then asks for general information about the two properties.",
+          "source_statement": "Question Five of Section Five, on printed page twelve of the second arXiv version, asks about both power-mean convexity and concavity of the second-kind Bessel order map. The preceding paragraph fixes each positive argument and the question permits arbitrary real exponents."
+        },
+        "dependencies": "The target uses Mathlib real powers, hyperbolic functions, volume integration on the positive half-line, and real infimum. It defines each problem-specific function locally from the source integral and the displayed classification.",
+        "domains": "The independent variable of the map is a positive order. The argument of the Bessel function is a fixed positive real, and every real pair of exponents is considered in the outer quantifiers.",
+        "evidence": {
+          "audit_sha256": "deb89c8e91a73f7cceccd14775ef8111322f55fcd627bce9dc6b6c7118fa13b0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6faf51cb6c7c3ffdec69e773e322d944b873ba4c5513fc676d22d94664dd4493"
+        },
+        "nonvacuity": "The positive domains and the closed weight interval are nonempty. The Bessel integral is positive on the relevant domain, the positive-order first moment is positive, and the positive-output threshold takes the infimum over a nonempty range bounded below by one.",
+        "preparer": "site-publication-75f8b8510a79e0034777c8030a0ddc914adc5350",
+        "reviewer": "site-review-RddwlGa-TmqTwVfMJEzeP8h-QBJqB_VMegjPTTdnkvc",
+        "source_sha256": "7d420ab93f7ce7c15c767c32f278089b7cf15516eb7265b121cbfdec75ce236e",
+        "target_digest": "45bbbda1d635af36595e04cb41b81b94a83bcf719c0efad3044585d06352d5c2"
+      },
       "source": {
         "authors": [
           "Árpád Baricz",
@@ -36,7 +60,7 @@
         "revision": "75f8b8510a79e0034777c8030a0ddc914adc5350",
         "sha256": "7d420ab93f7ce7c15c767c32f278089b7cf15516eb7265b121cbfdec75ce236e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "45bbbda1d635af36595e04cb41b81b94a83bcf719c0efad3044585d06352d5c2"
     }
   }
