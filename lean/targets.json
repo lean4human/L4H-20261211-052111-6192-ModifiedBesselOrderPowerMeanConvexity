@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-052111-6192-ModifiedBesselOrderPowerMeanConvexity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each fixed $u>0$ and arbitrary real $p,q$, classify the convexity and concavity of the order map $\\nu\\mapsto K_\\nu(u)$ on $(0,\\infty)$ with respect to the weighted power means. Establish the following necessary and sufficient conditions using the integral threshold $B_u(q)$ defined below.\n\n$$\n\\begin{aligned}\n(p,q)\\text{-convexity}\\quad &\\Longleftrightarrow\\quad\n(q=0\\ \\land\\ p\\le 1)\\ \\lor\\ (q>0\\ \\land\\ p\\le B_u(q)),\\\\\n(p,q)\\text{-concavity}\\quad &\\Longleftrightarrow\\quad q\\le 0\\ \\land\\ p\\ge 2.\n\\end{aligned}\n$$",
+          "title": "Power-mean convexity and concavity in the order of the modified Bessel function",
+          "value": "The criterion classifies both weighted power-mean inequalities as the order varies, for each positive argument of the modified Bessel function of the second kind."
+        },
+        "zh": {
+          "statement": "对每个固定的 $u>0$ 和任意实数 $p,q$，判定阶数映射 $\\nu\\mapsto K_\\nu(u)$ 在 $(0,\\infty)$ 上关于加权幂平均的凸性和凹性。用下文定义的积分阈值 $B_u(q)$，证明下列两行分别是 $(p,q)$ 凸性和 $(p,q)$ 凹性的充要条件。\n\n$$\n\\begin{aligned}\n& (q=0\\ \\land\\ p\\le 1)\\ \\lor\\ (q>0\\ \\land\\ p\\le B_u(q)),\\\\\n& q\\le 0\\ \\land\\ p\\ge 2.\n\\end{aligned}\n$$",
+          "title": "第二类修正贝塞尔函数关于阶数的幂平均凸性与凹性",
+          "value": "这一判据在第二类修正贝塞尔函数的每个正自变量处，分别刻画函数随阶数变化时的加权幂平均凸性和凹性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Árpád Baricz",
+          "Saminathan Ponnusamy",
+          "Matti Vuorinen"
+        ],
+        "locator": "Question Five in Section Five on printed page twelve of the second arXiv version. The Bessel integral is in Equation Three on printed page two. The weighted means and the convexity inequality are in Section Three on printed page seven.",
+        "path": "README.md",
+        "prior_credit": "Baricz, Ponnusamy and Vuorinen posed the classification question and recorded a region of strict convexity. They cite Baricz for the strict logarithmic convexity in the order.",
+        "revision": "75f8b8510a79e0034777c8030a0ddc914adc5350",
+        "sha256": "7d420ab93f7ce7c15c767c32f278089b7cf15516eb7265b121cbfdec75ce236e"
+      },
+      "state": "preparing",
+      "target_digest": "45bbbda1d635af36595e04cb41b81b94a83bcf719c0efad3044585d06352d5c2"
+    }
+  }
 }
