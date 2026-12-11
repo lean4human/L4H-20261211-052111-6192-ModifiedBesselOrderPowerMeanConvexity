@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The argument guard excludes zero and the negative half-line. Both zero mean exponents remain inside the quantified range.",
+      "clause": "question-domain",
+      "conclusion": "For each fixed argument the target conjoins the classifications of convexity and concavity for the same pair of exponents.",
+      "definitions": "The order map uses the second-kind Bessel function at the same fixed argument in each evaluation.",
+      "dependencies": "The quantitative scopes use the ordered real field and the locally defined order map for the second-kind Bessel function.",
+      "hypotheses": "The argument is strictly positive, while the arbitrary mean exponents carry no sign restrictions in this quantifier.",
+      "nonvacuity": "Positive arguments exist, and arbitrary exponents include the ordinary logarithmic convexity case with arithmetic input and geometric output.",
+      "quantifiers": "The outer universal binders cover every real Bessel argument and every ordered pair of real mean exponents, with the positive argument guard.",
+      "scope_and_credit": "Question Five and its preceding paragraph on printed page twelve attribute this positive-order classification question to Baricz, Ponnusamy, and Vuorinen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The open half-line integral and the integral beginning at zero agree for Lebesgue measure because the singleton zero has measure zero.",
+      "clause": "bessel-integral",
+      "conclusion": "The target local Bessel function has the same integral kernel and positive half-line as Equation Three, with the argument as its first Lean input.",
+      "definitions": "The restricted-volume integral uses the exponential of minus the argument times hyperbolic cosine, multiplied by the hyperbolic cosine of order times the integration variable.",
+      "dependencies": "Mathlib volume restricted to the positive half-line, real exponentials, and real hyperbolic cosine implement the integral representation.",
+      "hypotheses": "Positive argument gives integrability for each real order because the exponential of negative hyperbolic cosine dominates the ordinary exponential growth in the integration variable.",
+      "nonvacuity": "The integrand is strictly positive on the positive half-line and integrable there, giving a strictly positive mean input and moment denominator.",
+      "quantifiers": "For any fixed positive argument the integral function is defined at every real order, with positive orders used by the classification.",
+      "scope_and_credit": "Equation Three on printed page two states the classical representation for each positive argument and real order, and points to reference forty-one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the exponent is zero the geometric branch applies directly. At weight zero or one either branch gives the corresponding input.",
+      "clause": "weighted-means",
+      "conclusion": "Both branches give the weight to the first input and the complementary weight to the second, as in the preparatory quasi-arithmetic formula.",
+      "definitions": "The zero branch multiplies the two weighted real powers. The nonzero branch raises the weighted sum of the input powers to the reciprocal exponent.",
+      "dependencies": "The local powerMean uses Mathlib real power and the zero test on the real exponent, with the same argument order on both sides.",
+      "hypotheses": "The powers and geometric branch use positive inputs. In the nonzero branch the weighted sum stays positive over the closed unit interval.",
+      "nonvacuity": "Positive inputs and every admissible weight give positive means, so the input remains a positive order and the output means are real and positive.",
+      "quantifiers": "The mean formula applies to every real exponent with two positive inputs, and the comparison quantifies the common closed-interval weight.",
+      "scope_and_credit": "Section Three prints different weight placements in the two branches. Its quasi-arithmetic formula and ordinary log-convexity example establish the uniform convention used for Question Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At either endpoint of the weight or when the orders coincide the two sides are equal. The relations still test all interior weights and all distinct positive orders.",
+      "clause": "inequality-directions",
+      "conclusion": "The first relation is weak less than or equal and the second reverses it. The exponents, arguments and inner quantifiers are identical.",
+      "definitions": "The left side evaluates Bessel K at the input power mean. The right side takes the output power mean of the Bessel values at the two orders.",
+      "dependencies": "The comparison uses the locally defined Bessel function and powerMean, along with the order relation on real numbers.",
+      "hypotheses": "The two orders are strictly positive, the argument stays fixed and positive, and the two weights in each comparison are complementary.",
+      "nonvacuity": "Distinct positive orders and interior weights are admissible, and Bessel positivity and the closure of the means keep all evaluation points in their domains.",
+      "quantifiers": "The inequality is quantified over every ordered pair of positive orders and every shared weight in the closed unit interval.",
+      "scope_and_credit": "Equation Eleven on printed page seven gives the convex inequality and the following sentence defines concavity by reversing its direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Only strictly positive order is used in the threshold, allowing division by the normalized first moment. The even Bessel integral has zero first order derivative at zero.",
+      "clause": "normalized-moments",
+      "conclusion": "The cutoff binds its two normalized quantities by division by the same Bessel integral and the displayed central-moment subtraction.",
+      "definitions": "The first numerator integrates the variable times hyperbolic sine against the exponential kernel. The second uses the variable squared times hyperbolic cosine, then subtracts the squared normalized first moment.",
+      "dependencies": "The moment definitions use Mathlib integration, real hyperbolic sine and cosine, real division, and the ordinary square.",
+      "hypotheses": "The integrals converge for a positive Bessel argument, and the normalizing Bessel integral is strictly positive on the order range.",
+      "nonvacuity": "For a positive order the first numerator has a strictly positive integrand on positive integration variables. The second centered quantity is the variance of a full-line exponential tilt and is positive.",
+      "quantifiers": "The moments in the threshold are evaluated for each positive order at the same fixed positive Bessel argument.",
+      "scope_and_credit": "These moments specify the frozen classification of Question Five. Their common kernel and normalization use the source integral in Equation Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive-order subtype excludes zero. The threshold is compared inclusively to the input exponent and need not be realized at an actual order.",
+      "clause": "positive-output-threshold",
+      "conclusion": "The real infimum in the manuscript is the Lean infimum of the range of the same function on the positive-order subtype.",
+      "definitions": "The real infimum ranges over one plus the order times the sum of the variance divided by the first moment and the output exponent times that moment.",
+      "dependencies": "The target uses Mathlib conditional completeness of the reals, Set.range on a positive-order subtype, and its locally normalized moments.",
+      "hypotheses": "The classification invokes this threshold with positive Bessel argument and positive output exponent. Positivity of the normalizing integral and first moment ensures the ratios are defined.",
+      "nonvacuity": "Order one gives a member of the range. Positivity of the first moment and nonnegativity of the variance give a lower bound of one for positive output exponent.",
+      "quantifiers": "For each fixed argument and output exponent, the inner threshold set ranges over every strictly positive real order.",
+      "scope_and_credit": "The positive-output integral threshold is the form chosen for this formalization of Question Five, whose source text asks for the classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The input exponent bounds include equality. The output exponent zero is a separate case with geometric output averaging.",
+      "clause": "convexity-classification",
+      "conclusion": "Both branches are necessary and sufficient for convexity. The disjunction excludes every negative output exponent from the classified convex region.",
+      "definitions": "The left side uses the weak convexity comparison with a common weight. The right side uses the real integral threshold only in the positive output branch.",
+      "dependencies": "The definition of the weighted mean and the threshold are local to the target, so both necessity and sufficiency refer to the displayed integral and inequalities.",
+      "hypotheses": "The zero output branch requires input exponent at most one, and the positive output branch requires input exponent at most the corresponding threshold.",
+      "nonvacuity": "The zero-output branch at input exponent one agrees with the logarithmic convexity mentioned immediately before Question Five.",
+      "quantifiers": "This equivalence holds separately for each fixed positive argument and each real pair of input and output mean exponents.",
+      "scope_and_credit": "The authors record strict convexity for input exponent at most one and nonnegative output exponent. The frozen equivalence asks for the full convexity classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition includes zero output exponent and input exponent equal to two. Any strictly positive output exponent lies outside this concavity region.",
+      "clause": "concavity-classification",
+      "conclusion": "Lean places two on the lower side of the input bound and zero on the upper side of the output bound, and states the equivalence in both directions.",
+      "definitions": "Concavity uses weak greater than or equal for the Bessel value of the input mean against the output mean of the two Bessel values.",
+      "dependencies": "This branch uses the same locally defined Bessel function and weighted means and the reversed relation on the real numbers.",
+      "hypotheses": "The parameter condition requires the output exponent to be nonpositive and the input exponent to be at least two.",
+      "nonvacuity": "The parameter condition is instantiated by input exponent two and output exponent zero, and the tested order and weight domains are nonempty.",
+      "quantifiers": "This equivalence uses the same outer universal argument and exponent quantifiers and the same inner quantifiers over orders and weight.",
+      "scope_and_credit": "Question Five explicitly includes concavity of the second-kind order map. The neighboring Question Six concerns the first-kind function.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6faf51cb6c7c3ffdec69e773e322d944b873ba4c5513fc676d22d94664dd4493",
+  "repository": "lean4human/L4H-20261211-052111-6192-ModifiedBesselOrderPowerMeanConvexity",
+  "reviewer_operation": "site-review-RddwlGa-TmqTwVfMJEzeP8h-QBJqB_VMegjPTTdnkvc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question Five and its immediately preceding paragraph fix the positive argument and ask for both weighted power-mean properties on the whole positive order interval for arbitrary real exponents. Equation Three and Section Three determine the Bessel integral and the generalized convexity comparison. The weighted quasi-arithmetic formula, the geometric branch and the ordinary log-convexity example support assigning the weight to the first input throughout. The printed nonzero branch alone assigns it to the second input. The frozen statement gives both necessary and sufficient conditions, with an integral infimum specifying the convex boundary for positive output exponent. Its two classifications cover zero and both signs of the output exponent.",
+  "source_digest": "7d420ab93f7ce7c15c767c32f278089b7cf15516eb7265b121cbfdec75ce236e",
+  "target_id": "proposition"
+}

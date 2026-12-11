@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each fixed $u>0$ and arbitrary real $p,q$, classify the convexity and concavity of the order map $\\nu\\mapsto K_\\nu(u)$ on $(0,\\infty)$ with respect to the weighted power means. Establish the following necessary and sufficient conditions using the integral threshold $B_u(q)$ defined below.",
+      "id": "question-domain",
+      "lean_fragment": "  ∀ u p q : ℝ, 0 < u →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A_u(t)=e^{-u\\cosh t},\\qquad\nK_\\nu(u)=\\int_0^\\infty A_u(t)\\cosh(\\nu t)\\,dt.",
+      "id": "bessel-integral",
+      "lean_fragment": "  let integratePositive : (ℝ → ℝ) → ℝ :=\n    MeasureTheory.integral\n      ((MeasureTheory.volume : MeasureTheory.Measure ℝ).restrict (Set.Ioi (0 : ℝ)))\n  let besselK : ℝ → ℝ → ℝ := fun u order =>\n    integratePositive fun t => Real.exp (-u * Real.cosh t) * Real.cosh (order * t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "M_r^\\lambda(x,y)=\n\\begin{cases}\n\\bigl(\\lambda x^r+(1-\\lambda)y^r\\bigr)^{1/r},&r\\ne 0,\\\\\nx^\\lambda y^{1-\\lambda},&r=0.\n\\end{cases}",
+      "id": "weighted-means",
+      "lean_fragment": "  let powerMean : ℝ → ℝ → ℝ → ℝ → ℝ := fun r x y weight =>\n    if r = 0 then\n      Real.rpow x weight * Real.rpow y (1 - weight)\n    else\n      Real.rpow (weight * Real.rpow x r + (1 - weight) * Real.rpow y r) (1 / r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The order map is $(p,q)$-convex if the following holds for every $x,y>0$ and every $\\lambda\\in[0,1]$. For $(p,q)$-concavity the inequality is reversed.\n\n$$\nK_{M_p^\\lambda(x,y)}(u)\\le M_q^\\lambda\\bigl(K_x(u),K_y(u)\\bigr).\n$$",
+      "id": "inequality-directions",
+      "lean_fragment": "  let meanInequality : (ℝ → ℝ → Prop) → ℝ → ℝ → ℝ → Prop := fun rel u p q =>\n    ∀ x y weight : ℝ, 0 < x → 0 < y → 0 ≤ weight → weight ≤ 1 →\n      rel (besselK u (powerMean p x y weight)) (powerMean q (besselK u x) (besselK u y) weight)\n  ∀ u p q : ℝ, 0 < u →\n    (meanInequality (fun left right => left ≤ right) u p q ↔\n      (q = 0 ∧ p ≤ 1) ∨ (0 < q ∧ p ≤ cutoff u q)) ∧\n    (meanInequality (fun left right => right ≤ left) u p q ↔ q ≤ 0 ∧ 2 ≤ p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For positive orders define the normalized moments $m_u(\\nu)$ and $v_u(\\nu)$ as below. For $q>0$, use them to define the threshold $B_u(q)$.\n\n$$\n\\begin{aligned}\nm_u(\\nu)&=\\frac{\\int_0^\\infty t A_u(t)\\sinh(\\nu t)\\,dt}{K_\\nu(u)},\\\\\nv_u(\\nu)&=\\frac{\\int_0^\\infty t^2 A_u(t)\\cosh(\\nu t)\\,dt}{K_\\nu(u)}-m_u(\\nu)^2,\\\\",
+      "id": "normalized-moments",
+      "lean_fragment": "  let firstMoment : ℝ → ℝ → ℝ := fun u order =>\n    integratePositive fun t => t * Real.exp (-u * Real.cosh t) * Real.sinh (order * t)\n  let secondMoment : ℝ → ℝ → ℝ := fun u order =>\n    integratePositive fun t => t ^ 2 * Real.exp (-u * Real.cosh t) * Real.cosh (order * t)\n  let powerMean : ℝ → ℝ → ℝ → ℝ → ℝ := fun r x y weight =>\n    if r = 0 then\n      Real.rpow x weight * Real.rpow y (1 - weight)\n    else\n      Real.rpow (weight * Real.rpow x r + (1 - weight) * Real.rpow y r) (1 / r)\n  let cutoff : ℝ → ℝ → ℝ := fun u q =>\n    sInf (Set.range (fun order : Set.Ioi (0 : ℝ) =>\n      let ν : ℝ := order\n      let k := besselK u ν\n      let m := firstMoment u ν / k\n      let v := secondMoment u ν / k - m ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B_u(q)&=\\inf_{\\nu>0}\\left(1+\\nu\\left(\\frac{v_u(\\nu)}{m_u(\\nu)}+q\\,m_u(\\nu)\\right)\\right).",
+      "id": "positive-output-threshold",
+      "lean_fragment": "  let cutoff : ℝ → ℝ → ℝ := fun u q =>\n    sInf (Set.range (fun order : Set.Ioi (0 : ℝ) =>\n      let ν : ℝ := order\n      let k := besselK u ν\n      let m := firstMoment u ν / k\n      let v := secondMoment u ν / k - m ^ 2\n      1 + ν * (v / m + q * m)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(p,q)\\text{-convexity}\\quad &\\Longleftrightarrow\\quad\n(q=0\\ \\land\\ p\\le 1)\\ \\lor\\ (q>0\\ \\land\\ p\\le B_u(q)),\\\\",
+      "id": "convexity-classification",
+      "lean_fragment": "    (meanInequality (fun left right => left ≤ right) u p q ↔\n      (q = 0 ∧ p ≤ 1) ∨ (0 < q ∧ p ≤ cutoff u q)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(p,q)\\text{-concavity}\\quad &\\Longleftrightarrow\\quad q\\le 0\\ \\land\\ p\\ge 2.",
+      "id": "concavity-classification",
+      "lean_fragment": "    (meanInequality (fun left right => right ≤ left) u p q ↔ q ≤ 0 ∧ 2 ≤ p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-75f8b8510a79e0034777c8030a0ddc914adc5350",
+  "reading": {
+    "en": {
+      "contribution": "The formal question asks for necessary and sufficient conditions for each inequality direction over all positive orders. The zero output exponent has an explicit convexity boundary, and the positive output exponent has a boundary defined by normalized integral moments. Concavity has an explicit boundary for every nonpositive output exponent.",
+      "credit": "Árpád Baricz, Saminathan Ponnusamy, and Matti Vuorinen posed Question Five and recorded a region of strict weighted power-mean convexity. They credit Baricz for strict logarithmic convexity in the order.",
+      "motivation": "For the second-kind modified Bessel function at a fixed positive argument, strict logarithmic convexity and increasing behavior in the order already give a region of weighted power-mean convexity. The original question asks what happens when the two mean exponents vary independently over all real numbers.",
+      "statement": "For each fixed $u>0$ and arbitrary real $p,q$, classify the convexity and concavity of the order map $\\nu\\mapsto K_\\nu(u)$ on $(0,\\infty)$ with respect to the weighted power means. Establish the following necessary and sufficient conditions using the integral threshold $B_u(q)$ defined below.\n\n$$\n\\begin{aligned}\n(p,q)\\text{-convexity}\\quad &\\Longleftrightarrow\\quad\n(q=0\\ \\land\\ p\\le 1)\\ \\lor\\ (q>0\\ \\land\\ p\\le B_u(q)),\\\\\n(p,q)\\text{-concavity}\\quad &\\Longleftrightarrow\\quad q\\le 0\\ \\land\\ p\\ge 2.\n\\end{aligned}\n$$",
+      "title": "Power-mean convexity and concavity in the order of the modified Bessel function"
+    },
+    "zh": {
+      "contribution": "形式化题面要求在整个正阶数区间上分别给出两个不等式方向的充要条件。凸性在零输出指数时采用显式边界，在正输出指数时采用由归一化积分矩定义的边界。凹性对所有非正输出指数采用显式边界。",
+      "credit": "阿尔帕德·巴里奇、萨米纳坦·蓬努萨米和马蒂·沃里宁提出了第五问，并记录了严格幂平均凸性的一段参数范围。论文将关于阶数的严格对数凸性归功于巴里奇。",
+      "motivation": "固定正自变量后，第二类修正贝塞尔函数关于阶数的严格对数凸性和单调递增性已给出一部分加权幂平均凸性的范围。原问题让两个平均指数各自取任意实数，询问其余参数下的凸性与凹性。",
+      "statement": "对每个固定的 $u>0$ 和任意实数 $p,q$，判定阶数映射 $\\nu\\mapsto K_\\nu(u)$ 在 $(0,\\infty)$ 上关于加权幂平均的凸性和凹性。用下文定义的积分阈值 $B_u(q)$，证明下列两行分别是 $(p,q)$ 凸性和 $(p,q)$ 凹性的充要条件。\n\n$$\n\\begin{aligned}\n& (q=0\\ \\land\\ p\\le 1)\\ \\lor\\ (q>0\\ \\land\\ p\\le B_u(q)),\\\\\n& q\\le 0\\ \\land\\ p\\ge 2.\n\\end{aligned}\n$$",
+      "title": "第二类修正贝塞尔函数关于阶数的幂平均凸性与凹性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-052111-6192-ModifiedBesselOrderPowerMeanConvexity",
+  "review_scope": {
+    "boundary_cases": "The weight includes its two endpoints. Zero exponent is handled separately in each mean. Order zero is excluded, and the positive-output threshold is used only when the output exponent is positive.",
+    "correspondence": {
+      "conclusion": "The convex inequality has the stated zero and positive output exponent branches. The reversed inequality holds exactly for nonpositive output exponent and input exponent at least two.",
+      "correspondence": "The Lean quantifiers, integrals, weighted means, cutoff and comparison relations follow the frozen statement clause by clause. Both power-mean branches consistently give the displayed weight to the first input, following the preparatory quasi-arithmetic convention in the source.",
+      "definitions": "Equation Three supplies the positive Bessel integral. Section Three supplies the weighted means and the two inequality directions. The frozen classification introduces an integral threshold using the normalized first and second central moments of the exponential tilt.",
+      "hypotheses": "The Bessel argument and both orders are strictly positive. Both exponents are arbitrary reals and each comparison uses one common weight in the closed unit interval.",
+      "reviewer": "site-review-RddwlGa-TmqTwVfMJEzeP8h-QBJqB_VMegjPTTdnkvc",
+      "scope": "The frozen question specifies an integral-infimum form for the positive-output convexity boundary and keeps both directions of both classifications. The source reports an established strict convexity region and then asks for general information about the two properties.",
+      "source_statement": "Question Five of Section Five, on printed page twelve of the second arXiv version, asks about both power-mean convexity and concavity of the second-kind Bessel order map. The preceding paragraph fixes each positive argument and the question permits arbitrary real exponents."
+    },
+    "dependencies": "The target uses Mathlib real powers, hyperbolic functions, volume integration on the positive half-line, and real infimum. It defines each problem-specific function locally from the source integral and the displayed classification.",
+    "domains": "The independent variable of the map is a positive order. The argument of the Bessel function is a fixed positive real, and every real pair of exponents is considered in the outer quantifiers.",
+    "nonvacuity": "The positive domains and the closed weight interval are nonempty. The Bessel integral is positive on the relevant domain, the positive-order first moment is positive, and the positive-output threshold takes the infimum over a nonempty range bounded below by one.",
+    "preparer": "site-publication-75f8b8510a79e0034777c8030a0ddc914adc5350",
+    "reviewer": "site-review-RddwlGa-TmqTwVfMJEzeP8h-QBJqB_VMegjPTTdnkvc",
+    "source_sha256": "7d420ab93f7ce7c15c767c32f278089b7cf15516eb7265b121cbfdec75ce236e",
+    "target_digest": "45bbbda1d635af36595e04cb41b81b94a83bcf719c0efad3044585d06352d5c2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Árpád Baricz",
+      "Saminathan Ponnusamy",
+      "Matti Vuorinen"
+    ],
+    "locator": "Question Five in Section Five on printed page twelve of the second arXiv version. The Bessel integral is in Equation Three on printed page two. The weighted means and the convexity inequality are in Section Three on printed page seven.",
+    "path": "README.md",
+    "prior_credit": "Baricz, Ponnusamy and Vuorinen posed the classification question and recorded a region of strict convexity. They cite Baricz for the strict logarithmic convexity in the order.",
+    "revision": "75f8b8510a79e0034777c8030a0ddc914adc5350",
+    "sha256": "7d420ab93f7ce7c15c767c32f278089b7cf15516eb7265b121cbfdec75ce236e"
+  },
+  "source_digest": "7d420ab93f7ce7c15c767c32f278089b7cf15516eb7265b121cbfdec75ce236e",
+  "sources": {
+    "README.md": {
+      "sha256": "7d420ab93f7ce7c15c767c32f278089b7cf15516eb7265b121cbfdec75ce236e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let integratePositive : (ℝ → ℝ) → ℝ :=\n    MeasureTheory.integral\n      ((MeasureTheory.volume : MeasureTheory.Measure ℝ).restrict (Set.Ioi (0 : ℝ)))\n  let besselK : ℝ → ℝ → ℝ := fun u order =>\n    integratePositive fun t => Real.exp (-u * Real.cosh t) * Real.cosh (order * t)\n  let firstMoment : ℝ → ℝ → ℝ := fun u order =>\n    integratePositive fun t => t * Real.exp (-u * Real.cosh t) * Real.sinh (order * t)\n  let secondMoment : ℝ → ℝ → ℝ := fun u order =>\n    integratePositive fun t => t ^ 2 * Real.exp (-u * Real.cosh t) * Real.cosh (order * t)\n  let powerMean : ℝ → ℝ → ℝ → ℝ → ℝ := fun r x y weight =>\n    if r = 0 then\n      Real.rpow x weight * Real.rpow y (1 - weight)\n    else\n      Real.rpow (weight * Real.rpow x r + (1 - weight) * Real.rpow y r) (1 / r)\n  let cutoff : ℝ → ℝ → ℝ := fun u q =>\n    sInf (Set.range (fun order : Set.Ioi (0 : ℝ) =>\n      let ν : ℝ := order\n      let k := besselK u ν\n      let m := firstMoment u ν / k\n      let v := secondMoment u ν / k - m ^ 2\n      1 + ν * (v / m + q * m)))\n  let meanInequality : (ℝ → ℝ → Prop) → ℝ → ℝ → ℝ → Prop := fun rel u p q =>\n    ∀ x y weight : ℝ, 0 < x → 0 < y → 0 ≤ weight → weight ≤ 1 →\n      rel (besselK u (powerMean p x y weight)) (powerMean q (besselK u x) (besselK u y) weight)\n  ∀ u p q : ℝ, 0 < u →\n    (meanInequality (fun left right => left ≤ right) u p q ↔\n      (q = 0 ∧ p ≤ 1) ∨ (0 < q ∧ p ≤ cutoff u q)) ∧\n    (meanInequality (fun left right => right ≤ left) u p q ↔ q ≤ 0 ∧ 2 ≤ p)\n",
+    "state": "preparing",
+    "target_digest": "45bbbda1d635af36595e04cb41b81b94a83bcf719c0efad3044585d06352d5c2"
+  },
+  "target_id": "proposition"
+}
